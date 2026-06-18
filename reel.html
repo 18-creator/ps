@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReelStream</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#0f0f0f;
+    color:white;
+    overflow:hidden;
+}
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:60px;
+    background:#1a1a1a;
+    border-bottom:1px solid #333;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 20px;
+    z-index:1000;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+}
+
+.upload-btn{
+    background:#444;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.feed{
+    height:100vh;
+    overflow-y:scroll;
+    scroll-snap-type:y mandatory;
+}
+
+.reel{
+    position:relative;
+    height:100vh;
+    width:100%;
+    scroll-snap-align:start;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.reel video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.overlay{
+    position:absolute;
+    bottom:90px;
+    left:20px;
+}
+
+.username{
+    font-weight:bold;
+    margin-bottom:5px;
+}
+
+.caption{
+    color:#ddd;
+}
+
+.actions{
+    position:absolute;
+    right:20px;
+    bottom:120px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.action-btn{
+    background:rgba(0,0,0,.4);
+    border:none;
+    color:white;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.upload-panel{
+    display:none;
+}
+
+::-webkit-scrollbar{
+    width:0;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">ReelStream</div>
+
+    <label class="upload-btn">
+        Upload Reel
+        <input
+            type="file"
+            id="videoUpload"
+            accept="video/*"
+            hidden
+        >
+    </label>
+</header>
+
+<div class="feed" id="feed">
+
+    <div class="reel">
+        <video autoplay muted loop playsinline>
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4">
+        </video>
+
+        <div class="overlay">
+            <div class="username">@demo_user</div>
+            <div class="caption">Welcome to ReelStream 🚀</div>
+        </div>
+
+        <div class="actions">
+            <button class="action-btn like">❤</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+const uploadInput = document.getElementById("videoUpload");
+const feed = document.getElementById("feed");
+
+uploadInput.addEventListener("change", function(e){
+
+    const file = e.target.files[0];
+
+    if(!file) return;
+
+    const url = URL.createObjectURL(file);
+
+    const reel = document.createElement("div");
+    reel.className = "reel";
+
+    reel.innerHTML = `
+        <video autoplay muted loop playsinline>
+            <source src="${url}">
+        </video>
+
+        <div class="overlay">
+            <div class="username">@you</div>
+            <div class="caption">New uploaded reel</div>
+        </div>
+
+        <div class="actions">
+            <button class="action-btn like">❤</button>
+        </div>
+    `;
+
+    feed.prepend(reel);
+});
+
+document.addEventListener("click", (e)=>{
+
+    if(e.target.classList.contains("like")){
+
+        if(e.target.dataset.liked){
+            e.target.style.color = "white";
+            e.target.removeAttribute("data-liked");
+        }else{
+            e.target.style.color = "red";
+            e.target.dataset.liked = true;
+        }
+
+    }
+
+});
+</script>
+
+</body>
+</html>
